@@ -3,13 +3,13 @@
 # Installs the plain `mix release` tarball that `just package` builds (bundled
 # ERTS, no Elixir/Erlang needed) and exposes it as the `workflow` command.
 # A template: its url and sha256 are the only lines to fill in (`just release`
-# fills https://github.com/Code-My-Spec/workflow/releases/download/v3.0.19/codemyspec-darwin-arm64.tar.gz and 66bec842ac121a17291ebe16c421c17d875d93e00aa30fbe803e6b9eac29b570 and writes the result to the tap; see
+# fills https://github.com/Code-My-Spec/workflow/releases/download/v3.0.20/codemyspec-darwin-arm64.tar.gz and 1b5add315d5c3204418191508e3a24b523ed3d5dbe8b024698415a7309960b71 and writes the result to the tap; see
 # packaging/README.md). Homebrew reads the version from the url's v<version>.
 class Codemyspec < Formula
   desc "CodeMySpec loop: runs agents on works, dials the CodeMySpec server"
   homepage "https://codemyspec.com"
-  url "https://github.com/Code-My-Spec/workflow/releases/download/v3.0.19/codemyspec-darwin-arm64.tar.gz"
-  sha256 "66bec842ac121a17291ebe16c421c17d875d93e00aa30fbe803e6b9eac29b570"
+  url "https://github.com/Code-My-Spec/workflow/releases/download/v3.0.20/codemyspec-darwin-arm64.tar.gz"
+  sha256 "1b5add315d5c3204418191508e3a24b523ed3d5dbe8b024698415a7309960b71"
 
   depends_on arch: :arm64
   depends_on "git"
