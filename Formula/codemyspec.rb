@@ -3,13 +3,13 @@
 # Installs the plain `mix release` tarball that `just package` builds (bundled
 # ERTS, no Elixir/Erlang needed) and exposes it as the `workflow` command.
 # A template: its url and sha256 are the only lines to fill in (`just release`
-# fills https://github.com/Code-My-Spec/workflow/releases/download/v3.0.46/codemyspec-darwin-arm64.tar.gz and a47e9dc5b21e16194e221e8d60b65d2ee3ec34f667adb7852b1c41b9c02c9941 and writes the result to the tap; see
+# fills https://github.com/Code-My-Spec/workflow/releases/download/v3.0.47/codemyspec-darwin-arm64.tar.gz and 652b3fad9c9711344159dcd83d8d1d7b549eaa8c533c1e7458272adb83d7f1b9 and writes the result to the tap; see
 # packaging/README.md). Homebrew reads the version from the url's v<version>.
 class Codemyspec < Formula
   desc "CodeMySpec loop: runs agents on works, dials the CodeMySpec server"
   homepage "https://codemyspec.com"
-  url "https://github.com/Code-My-Spec/workflow/releases/download/v3.0.46/codemyspec-darwin-arm64.tar.gz"
-  sha256 "a47e9dc5b21e16194e221e8d60b65d2ee3ec34f667adb7852b1c41b9c02c9941"
+  url "https://github.com/Code-My-Spec/workflow/releases/download/v3.0.47/codemyspec-darwin-arm64.tar.gz"
+  sha256 "652b3fad9c9711344159dcd83d8d1d7b549eaa8c533c1e7458272adb83d7f1b9"
 
   depends_on arch: :arm64
   depends_on "git"
@@ -41,6 +41,9 @@ class Codemyspec < Formula
     <<~EOS
       Sign the loop in to its server, once ~/.workflow/config.json names it:
         workflow sign-in
+
+      Add each project from its repository; the running service picks it up:
+        workflow add --server wss://SERVER/socket/websocket --project PROJECT-ID
 
       Install Claude Code (the `claude` command) yourself; brew does not provide it:
         curl -fsSL https://claude.ai/install.sh | bash
