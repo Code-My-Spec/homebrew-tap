@@ -1,26 +1,20 @@
-# Homebrew formula for the CodeMySpec loop (macOS, Apple silicon).
-#
-# Installs the plain `mix release` tarball that `just package` builds (bundled
-# ERTS, no Elixir/Erlang needed) and exposes it as the `workflow` command.
-# A template: its url and sha256 are the only lines to fill in (`just release`
-# fills https://github.com/Code-My-Spec/workflow/releases/download/v3.0.81/codemyspec-darwin-arm64.tar.gz and 9dc5d9cf8e771067008f9d41f270e5131765d82081065cd22da958668896b069 and writes the result to the tap; see
-# packaging/README.md). Homebrew reads the version from the url's v<version>.
+# Homebrew formula for the CodeMySpec factory (macOS, Apple silicon): the Rust harness, its agents' runner and the
+# line's steps, as the `workflow` command. `package/build` makes the tarball; __URL__ and __SHA256__ are filled
+# in at a release. Homebrew reads the version from the url's v<version>.
 class Codemyspec < Formula
-  desc "CodeMySpec loop: runs agents on works, dials the CodeMySpec server"
+  desc "CodeMySpec factory: builds your app on your machine with your own agents"
   homepage "https://codemyspec.com"
-  url "https://github.com/Code-My-Spec/workflow/releases/download/v3.0.81/codemyspec-darwin-arm64.tar.gz"
-  sha256 "9dc5d9cf8e771067008f9d41f270e5131765d82081065cd22da958668896b069"
+  url "https://github.com/Code-My-Spec/workflow/releases/download/v4.0.0/codemyspec-darwin-arm64.tar.gz"
+  sha256 "7198d3d925100b4c3caee1f02e9fb5943b4acba453b40a231eb7a0d9b5af7a4d"
 
   depends_on arch: :arm64
   depends_on "git"
   depends_on "just"
-  # The release's crypto NIF links Homebrew's OpenSSL.
-  depends_on "openssl@3"
+  depends_on "jq"
 
   def install
-    # The tarball extracts to bin/, lib/, releases/, erts-*.
     libexec.install Dir["*"]
-    # A wrapper, not a symlink, so the launcher resolves its root from libexec.
+    # A wrapper, not a symlink, so the command resolves its root from libexec.
     (bin/"workflow").write <<~SH
       #!/bin/bash
       exec "#{libexec}/bin/workflow" "$@"
@@ -31,7 +25,7 @@ class Codemyspec < Formula
   service do
     run [opt_bin/"workflow", "start"]
     keep_alive true
-    # launchd gives a bare PATH; the loop shells out to `claude`, `git` and `just`.
+    # launchd gives a bare PATH; the factory runs `claude`, `git` and `just`.
     environment_variables PATH: "#{HOMEBREW_PREFIX}/bin:#{Dir.home}/.local/bin:/usr/bin:/bin"
     log_path var/"log/codemyspec.log"
     error_log_path var/"log/codemyspec.log"
@@ -39,17 +33,18 @@ class Codemyspec < Formula
 
   def caveats
     <<~EOS
-      Sign the loop in to its server, once ~/.workflow/config.json names it:
+      From your project's folder:
+        workflow init --server https://codemyspec.com --project PROJECT-ID
         workflow sign-in
-
-      Add each project from its repository; the running service picks it up:
-        workflow add --server wss://SERVER/socket/websocket --project PROJECT-ID
+        brew services start codemyspec
 
       Install Claude Code (the `claude` command) yourself; brew does not provide it:
         curl -fsSL https://claude.ai/install.sh | bash
       then run `claude` once to sign in.
 
-      The loop listens on 127.0.0.1:4010; set WORKFLOW_PORT to change it.
+      Coming from 3.x: your projects in ~/.workflow are kept. Run `workflow sign-in`
+      once more, then `brew services restart codemyspec`. A work 3.x had not finished
+      is not carried over.
     EOS
   end
 
