@@ -1,0 +1,34 @@
+# Foreman (macOS, Apple silicon): a board and Claude Code tools for a factory folder, with the harness it runs.
+# The tarball is `just release` in the Foreman repo, packed from dist/foreman.
+class Foreman < Formula
+  desc "Board and Claude Code tools for a factory running on your machine"
+  homepage "https://codemyspec.com"
+  url "https://github.com/Code-My-Spec/foreman/releases/download/v0.1.0/foreman-darwin-arm64.tar.gz"
+  sha256 "638e61f547f18dd69a2e2ac9b72e2b338a0a86dfbd06c018a4f5c204db087b20"
+
+  depends_on arch: :arm64
+
+  def install
+    libexec.install Dir["*"]
+    # A wrapper, not a symlink, so Foreman finds its harness and page files beside itself.
+    (bin/"foreman").write <<~SH
+      #!/bin/bash
+      exec "#{libexec}/foreman" "$@"
+    SH
+    chmod 0755, bin/"foreman"
+  end
+
+  def caveats
+    <<~EOS
+      In a folder that holds a factory:
+        foreman
+      Then in Claude Code:
+        /plugin marketplace add Code-My-Spec/plugins
+        /plugin install foreman@codemyspec
+    EOS
+  end
+
+  test do
+    assert_predicate libexec/"harness", :executable?
+  end
+end
