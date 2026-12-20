@@ -1,11 +1,11 @@
 # Homebrew formula for the CodeMySpec factory (macOS, Apple silicon): the Rust harness, its agents' runner and the
-# line's steps, as the `workflow` command. `package/build` makes the tarball; __URL__ and __SHA256__ are filled
+# line's steps, as the `workflow` command. `package/build` makes the tarball; https://github.com/Code-My-Spec/workflow/releases/download/v4.0.7/codemyspec-darwin-arm64.tar.gz and 82d3ce10753c7b1e5607323198dd4f131f2807ed8a058a1e666666242d9f27a5 are filled
 # in at a release. Homebrew reads the version from the url's v<version>.
 class Codemyspec < Formula
   desc "CodeMySpec factory: builds your app on your machine with your own agents"
   homepage "https://codemyspec.com"
-  url "https://github.com/Code-My-Spec/workflow/releases/download/v4.0.6/codemyspec-darwin-arm64.tar.gz"
-  sha256 "b23a85d229b4550f1eae1bfd6e9303a813e0be96c3ca956a18e3dc7c2518b903"
+  url "https://github.com/Code-My-Spec/workflow/releases/download/v4.0.7/codemyspec-darwin-arm64.tar.gz"
+  sha256 "82d3ce10753c7b1e5607323198dd4f131f2807ed8a058a1e666666242d9f27a5"
 
   depends_on arch: :arm64
   depends_on "git"
@@ -17,6 +17,8 @@ class Codemyspec < Formula
     # A wrapper, not a symlink, so the command resolves its root from libexec.
     (bin/"workflow").write <<~SH
       #!/bin/bash
+      # The service's own path, which an upgrade moves to the new version: plants are started through it.
+      export WORKFLOW_COMMAND="#{opt_bin}/workflow"
       exec "#{libexec}/bin/workflow" "$@"
     SH
     chmod 0755, bin/"workflow"
