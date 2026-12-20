@@ -4,8 +4,8 @@
 class Codemyspec < Formula
   desc "CodeMySpec factory: builds your app on your machine with your own agents"
   homepage "https://codemyspec.com"
-  url "https://github.com/Code-My-Spec/workflow/releases/download/v4.0.5/codemyspec-darwin-arm64.tar.gz"
-  sha256 "0728337da9548f5fe443761cbe99c9291a815cc06c8e80ee3881fb94092cf5fe"
+  url "https://github.com/Code-My-Spec/workflow/releases/download/v4.0.6/codemyspec-darwin-arm64.tar.gz"
+  sha256 "b23a85d229b4550f1eae1bfd6e9303a813e0be96c3ca956a18e3dc7c2518b903"
 
   depends_on arch: :arm64
   depends_on "git"
