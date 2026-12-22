@@ -1,11 +1,11 @@
 # Homebrew formula for the CodeMySpec factory (macOS, Apple silicon): the Rust harness, its agents' runner and the
-# line's steps, as the `workflow` command. `package/build` makes the tarball; https://github.com/Code-My-Spec/workflow/releases/download/v4.0.17/codemyspec-darwin-arm64.tar.gz and 6541a2313afd0d77f9b98f0782124b781e3cb11a906ea5d759c1c7dad4006bfb are filled
+# line's steps, as the `workflow` command. `package/build` makes the tarball; https://github.com/Code-My-Spec/workflow/releases/download/v4.1.0/codemyspec-darwin-arm64.tar.gz and f98c032f5f2ed5f6c182981266a15cbabc4678cb2ae11c7d6a0a198d2452aa07 are filled
 # in at a release. Homebrew reads the version from the url's v<version>.
 class Codemyspec < Formula
   desc "CodeMySpec factory: builds your app on your machine with your own agents"
   homepage "https://codemyspec.com"
-  url "https://github.com/Code-My-Spec/workflow/releases/download/v4.0.17/codemyspec-darwin-arm64.tar.gz"
-  sha256 "6541a2313afd0d77f9b98f0782124b781e3cb11a906ea5d759c1c7dad4006bfb"
+  url "https://github.com/Code-My-Spec/workflow/releases/download/v4.1.0/codemyspec-darwin-arm64.tar.gz"
+  sha256 "f98c032f5f2ed5f6c182981266a15cbabc4678cb2ae11c7d6a0a198d2452aa07"
 
   depends_on arch: :arm64
   depends_on "git"
