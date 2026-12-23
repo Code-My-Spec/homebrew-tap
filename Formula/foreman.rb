@@ -3,8 +3,8 @@
 class Foreman < Formula
   desc "Board and Claude Code tools for a factory running on your machine"
   homepage "https://github.com/Code-My-Spec/foreman"
-  url "https://github.com/Code-My-Spec/foreman/releases/download/v0.1.0/foreman-darwin-arm64.tar.gz"
-  sha256 "ebda2a7d949c66df6cb75f6def6bd77e2aa776e557e13332056e39e147bb7199"
+  url "https://github.com/Code-My-Spec/foreman/releases/download/v0.2.0/foreman-darwin-arm64.tar.gz"
+  sha256 "5fc608aa604b898ee6c3b732ef912fb8afd103b71c9dce77de21401b017eef1b"
   license "Apache-2.0"
 
   depends_on arch: :arm64
